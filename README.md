@@ -20,6 +20,31 @@ Run an experiment with its npm script:
 | 8. MongoDB CRUD commands | Open `mongosh` and run the commands in `experiment-8/crud-commands.js` | Inserts five students, queries them, updates Diya, deletes Meera, and displays the final collection. |
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
 | Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
+| Assignment 2: Library Management System | `npm run assign2` | Starts the library UI and API at `http://localhost:8081`. |
+
+## Assignment 2: Library Management System
+
+Run the server from the repository root:
+
+```bash
+npm run assign2
+```
+
+Open `http://localhost:8081/` in a browser. Set `PORT` to use another port. The responsive browser interface supports viewing and searching/filtering books, adding and editing books, and deleting books with confirmation. Data is stored in memory and resets when the server restarts.
+
+The JSON API is also available at:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/api/health` | Check API status |
+| `GET` | `/api/books` | List all books |
+| `POST` | `/api/books` | Add a book; requires `title`, `author`, `category`, and `isbn` |
+| `PUT` | `/api/books/:id` | Update a book by ID; returns `404` if it does not exist |
+| `DELETE` | `/api/books/:id` | Delete a book by ID; returns `404` if it does not exist |
+
+The `available` boolean may be used when creating or updating a book; the API also returns a readable `status` (`Available` or `Checked out`). New books default to available.
+
+Captured test output: [Assignment 2 API and UI results](./assignment-2/OUTPUT.md).
 
 ## Assignment 1: Product Management REST API
 
@@ -50,6 +75,8 @@ The server assigns each new product an `id`. Available endpoints:
 | `POST` | `/products` | Create a product; requires `name`, `category`, `price`, and `quantity` |
 | `PUT` | `/products/:id` | Update a product by ID; returns `404` if it does not exist |
 | `DELETE` | `/products/:id` | Delete a product by ID; returns `404` if it does not exist |
+
+Captured test output: [Assignment 1 API results](./assignment-1/OUTPUT.md).
 
 ## Experiment 5: In-memory REST API
 
