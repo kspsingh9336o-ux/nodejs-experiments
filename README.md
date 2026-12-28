@@ -19,6 +19,37 @@ Run an experiment with its npm script:
 | 5. REST API | `npm run exp5` | Starts an Express API at `http://localhost:5000`. |
 | 8. MongoDB CRUD commands | Open `mongosh` and run the commands in `experiment-8/crud-commands.js` | Inserts five students, queries them, updates Diya, deletes Meera, and displays the final collection. |
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
+| Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:6000`. |
+
+## Assignment 1: Product Management REST API
+
+Start the server from the repository root:
+
+```bash
+npm run assign1
+```
+
+The API listens on port `6000` by default. Set `PORT` to use another port. Products are stored in memory and reset when the server restarts. Send JSON request bodies with the `Content-Type: application/json` header. A product creation body looks like:
+
+```json
+{
+  "name": "Desk Lamp",
+  "category": "Home",
+  "price": 29.99,
+  "quantity": 12
+}
+```
+
+The server assigns each new product an `id`. Available endpoints:
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/products` | List all products |
+| `GET` | `/products/category/:category` | List products in a category (case-insensitive); returns `404` if none match |
+| `GET` | `/products/:id` | Get a product by ID; returns `404` if it does not exist |
+| `POST` | `/products` | Create a product; requires `name`, `category`, `price`, and `quantity` |
+| `PUT` | `/products/:id` | Update a product by ID; returns `404` if it does not exist |
+| `DELETE` | `/products/:id` | Delete a product by ID; returns `404` if it does not exist |
 
 ## Experiment 5: In-memory REST API
 
