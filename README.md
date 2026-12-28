@@ -22,6 +22,52 @@ Run an experiment with its npm script:
 | Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
 | Assignment 2: Library Management System | `npm run assign2` | Starts the library UI and API at `http://localhost:8081`. |
 | Assignment 3: Static File & Custom Header Server | `npm run assign3` | Starts a built-in Node.js HTTP server at `http://localhost:8082`. |
+| Assignment 4: Railway Ticket Booking GraphQL API | `npm run assign4` | Starts GraphiQL at `http://localhost:8083/graphql`. |
+
+## Assignment 4: Railway Ticket Booking GraphQL API
+
+Start the server from the repository root:
+
+```bash
+npm run assign4
+```
+
+Open GraphiQL at `http://localhost:8083/graphql`; the root URL `http://localhost:8083/` provides API information. Set `PORT` to use another port. Trains, passengers, and bookings are held in memory and reset when the server restarts.
+
+Example query:
+
+```graphql
+query {
+  searchTrains(source: "Bengaluru", destination: "New Delhi") {
+    id
+    trainNumber
+    name
+    availableSeats
+  }
+}
+```
+
+Example booking mutation:
+
+```graphql
+mutation {
+  bookTicket(input: {
+    trainId: "T101"
+    passengerId: "P103"
+    seatClass: AC_3
+  }) {
+    pnr
+    seatClass
+    status
+    train { name availableSeats }
+    passenger { name }
+  }
+}
+```
+
+The API provides `searchTrains(source, destination)`, `bookingByPNR(pnr)`, `bookTicket(input)`, and `cancelTicket(pnr)`. Routes are searched case-insensitively; booking validates the passenger, train, and remaining seats; cancellation restores one seat.
+
+Captured test output: [Assignment 4 GraphQL results](./assignment-4/OUTPUT.md).
 
 ## Assignment 3: Static File & Custom Header Server
 

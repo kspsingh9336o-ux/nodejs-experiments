@@ -13,6 +13,7 @@
     "assign1": "node assignment-1/server.js",
     "assign2": "node assignment-2/server.js",
     "assign3": "node assignment-3/server.js",
+    "assign4": "node assignment-4/server.js",
     "exp9": "node experiment-9/server.js",
     "exp9:dev": "nodemon experiment-9/server.js"
   },
