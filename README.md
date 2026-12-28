@@ -23,6 +23,35 @@ Run an experiment with its npm script:
 | Assignment 2: Library Management System | `npm run assign2` | Starts the library UI and API at `http://localhost:8081`. |
 | Assignment 3: Static File & Custom Header Server | `npm run assign3` | Starts a built-in Node.js HTTP server at `http://localhost:8082`. |
 | Assignment 4: Railway Ticket Booking GraphQL API | `npm run assign4` | Starts GraphiQL at `http://localhost:8083/graphql`. |
+| Assignment 5: Student Records REST API | `npm run assign5` | Starts a MongoDB-backed Express API at `http://localhost:8084`. |
+
+## Assignment 5: Student Records REST API
+
+Install dependencies once from the repository root with `npm install`, then ensure MongoDB is running locally or set `MONGODB_URI` to a reachable MongoDB URI. Copy `assignment-5/.env.example` to `assignment-5/.env` and edit the values if needed. The `.env` file is ignored by Git.
+
+PowerShell:
+
+```powershell
+Copy-Item assignment-5\.env.example assignment-5\.env
+```
+
+Start the API:
+
+```bash
+npm run assign5
+```
+
+The default URL is `http://localhost:8084/`; the API uses `mongodb://127.0.0.1:27017/assignment5_students` unless `MONGODB_URI` is set. The root route lists available endpoints.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `POST` | `/students` | Create a student; requires `name`, `email`, `age` (at least 18), and `course`; email must be unique |
+| `GET` | `/students` | List students; optionally filter with `?minAge=20` |
+| `GET` | `/students/:id` | Fetch a student; invalid IDs return `400`, missing students return `404` |
+| `PUT` | `/students/:id` | Update student fields; validates updates and returns `404` when missing |
+| `DELETE` | `/students/:id` | Delete a student; returns `404` when missing |
+
+Captured test status and commands: [Assignment 5 output and verification notes](./assignment-5/OUTPUT.md).
 
 ## Assignment 4: Railway Ticket Booking GraphQL API
 
