@@ -21,6 +21,26 @@ Run an experiment with its npm script:
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
 | Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
 | Assignment 2: Library Management System | `npm run assign2` | Starts the library UI and API at `http://localhost:8081`. |
+| Assignment 3: Static File & Custom Header Server | `npm run assign3` | Starts a built-in Node.js HTTP server at `http://localhost:8082`. |
+
+## Assignment 3: Static File & Custom Header Server
+
+Run the server from the repository root:
+
+```bash
+npm run assign3
+```
+
+Open `http://localhost:8082/` or set `PORT` to use another port. Every response includes a `Cache-Control` header and the custom `X-Powered-By-Assignment: Assignment-3` header.
+
+| Method | Endpoint | Response |
+| --- | --- | --- |
+| `GET` | `/` | Plain-text greeting (`200 OK`) |
+| `GET` | `/about` | Simple HTML page (`200 OK`) |
+| `GET` | `/info` | JSON with server and request metadata (`200 OK`) |
+| Any other request | `/*` | JSON Not Found error (`404 Not Found`) |
+
+Captured test output: [Assignment 3 server results](./assignment-3/OUTPUT.md).
 
 ## Assignment 2: Library Management System
 
