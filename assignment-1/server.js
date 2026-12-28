@@ -42,6 +42,20 @@ function validateProduct(product) {
   return null;
 }
 
+app.get('/', (request, response) => {
+  response.json({
+    message: 'Welcome to the Product Management API.',
+    endpoints: [
+      'GET /products',
+      'GET /products/category/:category',
+      'GET /products/:id',
+      'POST /products',
+      'PUT /products/:id',
+      'DELETE /products/:id',
+    ],
+  });
+});
+
 app.get('/products', (request, response) => {
   response.json(products);
 });
@@ -138,7 +152,7 @@ app.delete('/products/:id', (request, response) => {
 });
 
 if (require.main === module) {
-  const port = Number(process.env.PORT) || 6000;
+  const port = Number(process.env.PORT) || 8080;
   app.listen(port, () => {
     console.log(`Product API listening at http://localhost:${port}`);
   });

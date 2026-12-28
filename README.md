@@ -19,7 +19,7 @@ Run an experiment with its npm script:
 | 5. REST API | `npm run exp5` | Starts an Express API at `http://localhost:5000`. |
 | 8. MongoDB CRUD commands | Open `mongosh` and run the commands in `experiment-8/crud-commands.js` | Inserts five students, queries them, updates Diya, deletes Meera, and displays the final collection. |
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
-| Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:6000`. |
+| Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
 
 ## Assignment 1: Product Management REST API
 
@@ -29,7 +29,7 @@ Start the server from the repository root:
 npm run assign1
 ```
 
-The API listens on port `6000` by default. Set `PORT` to use another port. Products are stored in memory and reset when the server restarts. Send JSON request bodies with the `Content-Type: application/json` header. A product creation body looks like:
+The API listens on port `8080` by default. Set `PORT` to use another port. Products are stored in memory and reset when the server restarts. Send JSON request bodies with the `Content-Type: application/json` header. A product creation body looks like:
 
 ```json
 {
