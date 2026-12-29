@@ -17,6 +17,7 @@ Run an experiment with its npm script:
 | 3. HTTP server | `npm run exp3` | Starts a basic HTTP server at `http://localhost:3000` and responds with `Hello World`. |
 | 4. GraphQL API | `npm run exp4` | Starts GraphiQL at `http://localhost:4000/graphql`. Try `{ hello }` or `{ greeting(name: "Node.js") }`. |
 | 5. REST API | `npm run exp5` | Starts an Express API at `http://localhost:5000`. |
+| 6. Express middleware | `npm run exp6` | Starts an Express server at `http://localhost:8085` with request metadata and JSON parsing middleware. |
 | 8. MongoDB CRUD commands | Open `mongosh` and run the commands in `experiment-8/crud-commands.js` | Inserts five students, queries them, updates Diya, deletes Meera, and displays the final collection. |
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
 | Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
@@ -184,6 +185,25 @@ The Experiment 5 REST API supports:
 - `DELETE /api/items/:id` — delete an item
 
 Experiment 5 stores data in memory, so its items reset when the process restarts.
+
+## Experiment 6: Express middleware
+
+Install dependencies from the repository root with `npm install`, then start the server:
+
+```bash
+npm run exp6
+```
+
+Open `http://localhost:8085/` for a browser-friendly route overview. Set `PORT` to use another port. Application middleware adds an `X-Experiment` response header and records the request time; Express JSON middleware parses request bodies.
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `GET` | `/` | Show the experiment and available routes |
+| `GET` | `/api/status` | Return a status message, request method, and middleware-recorded timestamp |
+| `POST` | `/api/echo` | Return the parsed JSON body in a `received` property |
+| Any other request | `/*` | Return a JSON `404` error |
+
+Captured syntax and live smoke-test results: [Experiment 6 output](./experiment-6/OUTPUT.md).
 
 ## Experiment 8: MongoDB CRUD commands
 

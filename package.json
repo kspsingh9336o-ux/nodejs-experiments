@@ -10,6 +10,7 @@
     "exp3": "node experiment-3/server.js",
     "exp4": "node experiment-4/server.js",
     "exp5": "node experiment-5/server.js",
+    "exp6": "node experiment-6/server.js",
     "assign1": "node assignment-1/server.js",
     "assign2": "node assignment-2/server.js",
     "assign3": "node assignment-3/server.js",
