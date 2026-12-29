@@ -18,6 +18,7 @@ Run an experiment with its npm script:
 | 4. GraphQL API | `npm run exp4` | Starts GraphiQL at `http://localhost:4000/graphql`. Try `{ hello }` or `{ greeting(name: "Node.js") }`. |
 | 5. REST API | `npm run exp5` | Starts an Express API at `http://localhost:5000`. |
 | 6. Express middleware | `npm run exp6` | Starts an Express server at `http://localhost:8085` with request metadata and JSON parsing middleware. |
+| 7. MongoDB student collection | `npm run exp7` | Connects to `studentDB`, ensures the `students` collection exists, and idempotently seeds a sample student. |
 | 8. MongoDB CRUD commands | Open `mongosh` and run the commands in `experiment-8/crud-commands.js` | Inserts five students, queries them, updates Diya, deletes Meera, and displays the final collection. |
 | 9. Student REST API | `npm run exp9` or `npm run exp9:dev` | Starts an Express and Mongoose API at `http://localhost:3000`. |
 | Assignment 1: Product Management API | `npm run assign1` | Starts an in-memory Express API at `http://localhost:8080`. |
@@ -204,6 +205,30 @@ Open `http://localhost:8085/` for a browser-friendly route overview. Set `PORT` 
 | Any other request | `/*` | Return a JSON `404` error |
 
 Captured syntax and live smoke-test results: [Experiment 6 output](./experiment-6/OUTPUT.md).
+
+## Experiment 7: MongoDB setup and student records
+
+Install the repository dependencies with `npm install`, then start MongoDB locally or prepare a MongoDB Atlas connection string with access to the `studentDB` database. The experiment uses Mongoose and the `students` collection.
+
+Copy the example configuration and edit `MONGODB_URI` if needed. For Atlas, use the URI supplied by Atlas and include `/studentDB` as the database path.
+
+PowerShell:
+
+```powershell
+Copy-Item experiment-7\.env.example experiment-7\.env
+```
+
+The `.env` file is ignored by Git. If `MONGODB_URI` is not set in the environment or `experiment-7\.env`, the script connects to `mongodb://127.0.0.1:27017/studentDB`.
+
+Run the demo from the repository root:
+
+```bash
+npm run exp7
+```
+
+The script creates `students` if it does not exist and upserts the same sample student by email, so reruns do not insert duplicate sample records. It then reports the seeded student and the number of students aged 20 or older. The schema includes `name`, `email`, `rollNumber`, `course`, `age`, and `createdAt`.
+
+Captured syntax checks, database availability, and run instructions: [Experiment 7 output](./experiment-7/OUTPUT.md).
 
 ## Experiment 8: MongoDB CRUD commands
 
